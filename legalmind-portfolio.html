@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalMind AI - Democratizing Legal Knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #2B2B2B;
+            --charcoal-dark: #1A1A1A;
+            --terracotta: #C74A3A;
+            --terracotta-light: #D46A5C;
+            --cream: #F5F1E8;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Paper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 1000;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 0.95; }
+        h2 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding-left: 10%;
+        }
+
+        .hero h1 {
+            max-width: 900px;
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            max-width: 600px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            animation: slideInLeft 1s ease-out 0.2s backwards;
+        }
+
+        .hero-price {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: var(--terracotta);
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease-out 0.4s backwards;
+        }
+
+        /* Diagonal accent shape */
+        .diagonal-accent {
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 60%;
+            height: 120%;
+            background: var(--terracotta);
+            transform: skewY(-12deg);
+            opacity: 0.15;
+            z-index: 1;
+            animation: slideInRight 1.2s ease-out;
+        }
+
+        /* Vision Section */
+        .vision {
+            padding: 8rem 0;
+            background: var(--charcoal);
+            color: var(--cream);
+            position: relative;
+        }
+
+        .vision-content {
+            max-width: 900px;
+        }
+
+        .vision-statement {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 3rem;
+            border-left: 8px solid var(--terracotta);
+            padding-left: 2rem;
+        }
+
+        .vision-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .vision-flow {
+            display: flex;
+            gap: 2rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .flow-item {
+            flex: 1;
+            min-width: 200px;
+            padding: 2rem;
+            background: rgba(245, 241, 232, 0.1);
+            position: relative;
+        }
+
+        .flow-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--terracotta);
+        }
+
+        .flow-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            color: var(--terracotta);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 8rem 0;
+        }
+
+        .section-title {
+            margin-bottom: 4rem;
+            padding-left: 5%;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .process-card {
+            background: var(--white);
+            padding: 2rem;
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .process-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--terracotta);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .process-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .process-card h3 {
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .process-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--cream) 0%, #e0dcd0 100%);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--charcoal);
+            opacity: 0.3;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80%;
+            height: 80%;
+            border: 3px solid var(--charcoal);
+            transform: translate(-50%, -50%) rotate(45deg);
+            opacity: 0.5;
+        }
+
+        /* Product Section */
+        .product {
+            padding: 8rem 0;
+            background: var(--charcoal-dark);
+            color: var(--cream);
+        }
+
+        .mockup-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+            align-items: start;
+        }
+
+        .mockup {
+            background: var(--cream);
+            color: var(--charcoal);
+            padding: 2rem;
+            border-radius: 8px;
+            min-height: 500px;
+        }
+
+        .mockup-chat {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-message {
+            padding: 1rem;
+            border-radius: 4px;
+            max-width: 80%;
+        }
+
+        .chat-user {
+            background: var(--terracotta);
+            color: var(--white);
+            align-self: flex-end;
+        }
+
+        .chat-ai {
+            background: #e8e4da;
+            color: var(--charcoal);
+            align-self: flex-start;
+        }
+
+        .chat-input {
+            margin-top: auto;
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--charcoal);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--charcoal);
+            background: var(--white);
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .chat-input button {
+            padding: 0.8rem 2rem;
+            background: var(--terracotta);
+            color: var(--white);
+            border: none;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: var(--terracotta-light);
+        }
+
+        /* Impact Section */
+        .impact {
+            padding: 8rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .stat-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            color: var(--terracotta);
+            line-height: 1;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Movement Section */
+        .movement {
+            padding: 8rem 0;
+            background: var(--terracotta);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .movement h2 {
+            margin-bottom: 2rem;
+        }
+
+        .movement-description {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            line-height: 1.8;
+        }
+
+        .funding-bars {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .funding-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .funding-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .funding-bar {
+            width: 100%;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .funding-progress {
+            height: 100%;
+            background: var(--cream);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            font-family: 'Oswald', sans-serif;
+            color: var(--charcoal);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            background: var(--charcoal);
+            color: var(--cream);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-top: 3rem;
+            transition: all 0.3s;
+            border: 3px solid var(--charcoal);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--charcoal);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px) skewY(-12deg);
+            }
+            to {
+                opacity: 0.15;
+                transform: translateX(0) skewY(-12deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mockup-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content {
+                padding-left: 5%;
+            }
+            
+            .vision-flow {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="diagonal-accent"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>No more legal gatekeeping on justice</h1>
+                <p class="hero-subtitle">
+                    Legal expertise accessible to everyone. Starting with Danish law, building a global movement 
+                    where knowledge isn't a privilege.
+                </p>
+                <div class="hero-price">90% cheaper â€” 100% more just</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision">
+        <div class="container">
+            <div class="vision-content">
+                <div class="vision-statement">
+                    Everyone deserves a lawyer in their pocket
+                </div>
+                <p class="vision-description">
+                    LegalMind AI is not just a product - it's a revolution. We use AI to break law firms' 
+                    monopoly on legal knowledge. Each consultation costs 90% less than traditional lawyers, and all anonymized 
+                    results become publicly searchable. We're creating a "Legal Wikipedia" funded by users, for users.
+                </p>
+                <p class="vision-description">
+                    <strong>LegalMind handles straightforward legal questions</strong>â€”tenant rights, employment disputes, consumer protection. 
+                    Complex litigation requiring courtroom strategy still needs human lawyers. This is about democratizing access 
+                    to everyday legal knowledge, not replacing attorneys entirely.
+                </p>
+
+                <div class="vision-flow">
+                    <div class="flow-item">
+                        <div class="flow-number">01</div>
+                        <h3>Pay a Fraction</h3>
+                        <p>Support development and hosting costs while getting instant legal consultation</p>
+                    </div>
+                    <div class="flow-item">
+                        <div class="flow-number">02</div>
+                        <h3>AI Consultation</h3>
+                        <p>Get expert advice from AI trained on all relevant Danish laws and regulations</p>
+                    </div>
+                    <div class="flow-item">
+                        <div class="flow-number">03</div>
+                        <h3>Knowledge Shared</h3>
+                        <p>All cases become free public reference while training the AI through feedback loops</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-image">ðŸŽ™ï¸</div>
+                    <h3>Built with Rogue Lawyers</h3>
+                    <p>
+                        Developed in collaboration with lawyers who were tired of the system. 
+                        They saw firsthand how legal costs locked ordinary people out of justiceâ€”and decided to break ranks.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-image">ðŸ”„</div>
+                    <h3>Self-Improving AI</h3>
+                    <p>
+                        The AI learns from every case. Users rate advice quality, report real-world outcomes, 
+                        and the system adapts. What works in actual legal battles trains the next generation of recommendations.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-image">ðŸ“š</div>
+                    <h3>Trained on Danish Law</h3>
+                    <p>
+                        The AI is trained on complete Danish legal textsâ€”the same material law students study. 
+                        It knows every statute, regulation, and legal precedent. For straightforward cases, not complex litigation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="product">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--cream);">The Product: AI that Understands Danish Law</h2>
+            
+            <div class="mockup-container">
+                <div class="mockup">
+                    <h3 style="margin-bottom: 2rem;">Chat Interface</h3>
+                    <div class="mockup-chat">
+                        <div class="chat-message chat-user">
+                            My landlord wants to raise the rent by 15%. From kr. 12,000 to kr. 13,800. 
+                            Is this legal?
+                        </div>
+                        <div class="chat-message chat-ai">
+                            I've analyzed your situation. A rent increase of 15% is ILLEGAL.
+                            <br><br>
+                            âš ï¸ According to the Housing Regulation Act Â§5, annual rent increases can be a maximum of 4% in 2026.
+                            <br><br>
+                            Your rights:<br>
+                            â€¢ You can reject the increase<br>
+                            â€¢ Demand documentation for improvements<br>
+                            â€¢ You have 6 weeks to protest
+                            <br><br>
+                            Would you like help writing a response?
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your question here...">
+                            <button>Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mockup">
+                    <h3 style="margin-bottom: 2rem;">Crowdsourced Development</h3>
+                    <div style="padding: 2rem 0;">
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 1rem;">Family Law</h4>
+                            <div style="background: #e0dcd0; height: 30px; position: relative;">
+                                <div style="background: var(--terracotta); height: 100%; width: 84.7%;"></div>
+                            </div>
+                            <p style="margin-top: 0.5rem; font-weight: 500;">
+                                847 / 1,000 pledges (84.7% funded)
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 1rem;">Immigration Law</h4>
+                            <div style="background: #e0dcd0; height: 30px; position: relative;">
+                                <div style="background: var(--terracotta); height: 100%; width: 29.25%;"></div>
+                            </div>
+                            <p style="margin-top: 0.5rem; font-weight: 500;">
+                                234 / 800 pledges (29% funded)
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 3rem; padding: 1.5rem; background: rgba(199, 74, 58, 0.1);">
+                            <p style="font-weight: 500; margin-bottom: 1rem;">
+                                Propose new legal area:
+                            </p>
+                            <input type="text" placeholder="E.g.: Property Law, Inheritance Law, Insurance Law..." 
+                                   style="width: 100%; padding: 0.8rem; border: 2px solid var(--charcoal); font-family: 'Work Sans', sans-serif;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Public Database Section -->
+    <section class="public-database" style="padding: 8rem 0; background: var(--cream);">
+        <div class="container">
+            <h2 class="section-title">Search Before You Pay</h2>
+            <p style="font-size: 1.3rem; max-width: 800px; margin: 0 auto 4rem; text-align: center;">
+                Every consultation becomes public knowledge. Search thousands of anonymized cases for free 
+                before deciding if you need personalized AI advice.
+            </p>
+
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <!-- Search Interface Mockup -->
+                <div style="background: var(--white); padding: 3rem; margin-bottom: 3rem;">
+                    <div style="display: flex; gap: 1rem; margin-bottom: 3rem;">
+                        <input type="text" 
+                               placeholder="Search cases: 'illegal rent increase', 'wrongful termination', 'warranty dispute'..." 
+                               style="flex: 1; padding: 1.2rem; border: 3px solid var(--charcoal); font-family: 'Work Sans', sans-serif; font-size: 1.1rem;">
+                        <button style="padding: 1.2rem 3rem; background: var(--terracotta); color: var(--white); border: none; font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 1.1rem; cursor: pointer;">
+                            Search
+                        </button>
+                    </div>
+
+                    <!-- Filter Tags -->
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
+                        <span style="padding: 0.5rem 1rem; background: rgba(199, 74, 58, 0.1); color: var(--charcoal); font-weight: 500; font-size: 0.9rem;">#TenantRights</span>
+                        <span style="padding: 0.5rem 1rem; background: rgba(199, 74, 58, 0.1); color: var(--charcoal); font-weight: 500; font-size: 0.9rem;">#EmploymentLaw</span>
+                        <span style="padding: 0.5rem 1rem; background: rgba(199, 74, 58, 0.1); color: var(--charcoal); font-weight: 500; font-size: 0.9rem;">#ConsumerProtection</span>
+                        <span style="padding: 0.5rem 1rem; background: rgba(199, 74, 58, 0.1); color: var(--charcoal); font-weight: 500; font-size: 0.9rem;">#SuccessfulCase</span>
+                    </div>
+
+                    <!-- Example Case Results -->
+                    <div style="border-top: 2px solid var(--charcoal); padding-top: 2rem;">
+                        <h4 style="font-family: 'Oswald', sans-serif; text-transform: uppercase; margin-bottom: 1.5rem; font-size: 1.2rem;">
+                            Example Cases
+                        </h4>
+
+                        <!-- Case 1 -->
+                        <div style="padding: 2rem; background: var(--cream); margin-bottom: 1.5rem; border-left: 4px solid var(--terracotta);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <h5 style="font-weight: 600; font-size: 1.1rem;">Landlord attempted 18% rent increase mid-lease</h5>
+                                <span style="background: var(--terracotta); color: var(--white); padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 600;">WON</span>
+                            </div>
+                            <p style="margin-bottom: 1rem; color: #555;">
+                                Tenant successfully rejected increase citing Housing Regulation Act Â§5. 
+                                Landlord backed down after receiving formal protest letter.
+                            </p>
+                            <div style="display: flex; gap: 0.5rem; font-size: 0.85rem; color: #777;">
+                                <span>#TenantRights</span>
+                                <span>#RentIncrease</span>
+                                <span>#Copenhagen</span>
+                            </div>
+                        </div>
+
+                        <!-- Case 2 -->
+                        <div style="padding: 2rem; background: var(--cream); margin-bottom: 1.5rem; border-left: 4px solid var(--terracotta);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <h5 style="font-weight: 600; font-size: 1.1rem;">Employer refused to pay overtime despite documentation</h5>
+                                <span style="background: var(--terracotta); color: var(--white); padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 600;">SETTLED</span>
+                            </div>
+                            <p style="margin-bottom: 1rem; color: #555;">
+                                Employee filed complaint with union support. Case settled with full back payment 
+                                of 47 hours overtime plus legal interest.
+                            </p>
+                            <div style="display: flex; gap: 0.5rem; font-size: 0.85rem; color: #777;">
+                                <span>#EmploymentLaw</span>
+                                <span>#Overtime</span>
+                                <span>#Aarhus</span>
+                            </div>
+                        </div>
+
+                        <!-- Case 3 -->
+                        <div style="padding: 2rem; background: var(--cream); border-left: 4px solid #999;">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <h5 style="font-weight: 600; font-size: 1.1rem;">Store refused warranty claim on defective product</h5>
+                                <span style="background: #999; color: var(--white); padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 600;">ONGOING</span>
+                            </div>
+                            <p style="margin-bottom: 1rem; color: #555;">
+                                Consumer filed complaint with Consumer Ombudsman. Case currently under review. 
+                                Store claims normal wear and tear, consumer has photo evidence of manufacturing defect.
+                            </p>
+                            <div style="display: flex; gap: 0.5rem; font-size: 0.85rem; color: #777;">
+                                <span>#ConsumerProtection</span>
+                                <span>#Warranty</span>
+                                <span>#Odense</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div style="text-align: center; padding: 3rem; background: var(--charcoal); color: var(--cream);">
+                    <h3 style="font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 2rem; margin-bottom: 1rem;">
+                        Didn't Find Your Case?
+                    </h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                        Get personalized AI consultation and add your case to help others
+                    </p>
+                    <a href="#" style="display: inline-block; padding: 1.2rem 3rem; background: var(--terracotta); color: var(--white); font-family: 'Oswald', sans-serif; text-transform: uppercase; text-decoration: none; font-size: 1.1rem; transition: background 0.3s;">
+                        Start Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movement Section -->
+    <section class="movement">
+        <div class="container">
+            <h2>Join the Movement to Democratize Legal Knowledge</h2>
+            <p class="movement-description">
+                LegalMind AI is more than a product - it's a movement. Every time you use the system, 
+                you help thousands of other Danes with similar problems. Your consultation becomes 
+                public knowledge. Your contribution funds new legal areas for everyone.
+            </p>
+
+            <div class="funding-bars">
+                <div class="funding-item">
+                    <div class="funding-title">Family Law: 84.7% funded</div>
+                    <div class="funding-bar">
+                        <div class="funding-progress" style="width: 84.7%;">84.7%</div>
+                    </div>
+                    <p>Only 15.3% away from launch</p>
+                </div>
+
+                <div class="funding-item">
+                    <div class="funding-title">Immigration Law: 29% funded</div>
+                    <div class="funding-bar">
+                        <div class="funding-progress" style="width: 29.25%;">29%</div>
+                    </div>
+                    <p>Your contribution helps 10,000+ other Danes</p>
+                </div>
+            </div>
+
+            <a href="#" class="cta-button">Support the Movement</a>
+        </div>
+    </section>
+
+    <script>
+        // Simple scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.process-card, .stat-card, .mockup').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

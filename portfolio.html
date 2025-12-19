@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech For Humans - Current Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #2B2B2B;
+            --charcoal-dark: #1A1A1A;
+            --terracotta: #C74A3A;
+            --terracotta-light: #D46A5C;
+            --cream: #F5F1E8;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Paper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px);
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Grain texture */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 100px 0 60px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--terracotta);
+            transform: rotate(45deg);
+            top: -200px;
+            right: -200px;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            color: var(--charcoal-dark);
+            margin-bottom: 30px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 500;
+            color: var(--charcoal);
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .accent-bar {
+            width: 120px;
+            height: 8px;
+            background: var(--terracotta);
+            margin: 30px 0;
+            transform: skewX(-20deg);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-section {
+            padding: 80px 0 120px;
+            position: relative;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .product-card {
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: var(--charcoal);
+            display: block;
+            min-height: 400px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--terracotta);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            padding: 40px;
+            background: var(--charcoal-dark);
+            color: var(--cream);
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: var(--terracotta);
+            transform: rotate(45deg);
+            opacity: 0.3;
+        }
+
+        .card-status {
+            font-family: 'Work Sans', monospace;
+            font-size: 0.9rem;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .card-tagline {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 40px;
+        }
+
+        .card-description {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: var(--charcoal);
+        }
+
+        .card-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-features li {
+            padding-left: 25px;
+            margin-bottom: 12px;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 2px;
+            background: var(--terracotta);
+        }
+
+        .card-cta {
+            display: inline-block;
+            margin-top: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .product-card:hover .card-cta {
+            text-decoration: underline;
+        }
+
+        /* Status badges */
+        .status-active {
+            color: var(--terracotta);
+        }
+
+        .status-development {
+            color: #D4A43A;
+        }
+
+        .status-concept {
+            color: #888;
+        }
+
+        /* Back Link */
+        .back-link {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            z-index: 1001;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--charcoal-dark);
+            color: var(--cream);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--terracotta);
+            transform: translateX(-3px);
+        }
+
+        .back-link::before {
+            content: '←';
+            font-size: 1.2rem;
+        }
+
+        /* Geometric background elements */
+        .geo-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 40px solid var(--charcoal);
+            border-radius: 50%;
+            bottom: 100px;
+            right: -100px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero {
+                padding: 80px 0 40px;
+                min-height: 50vh;
+            }
+
+            .back-link {
+                top: 20px;
+                left: 20px;
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+
+            .card-header {
+                padding: 30px;
+                min-height: 160px;
+            }
+
+            .card-body {
+                padding: 30px;
+            }
+
+            .card-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">Back</a>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Current Projects</h1>
+                <div class="accent-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="portfolio-section">
+        <div class="container">
+            <div class="portfolio-grid">
+                <!-- LegalMind AI -->
+                <a href="legalmind-portfolio.html" class="product-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">LegalMind AI</h2>
+                            <p class="card-tagline">Democratizing legal knowledge</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            AI-powered legal consultations at 90% lower cost than traditional lawyers. 
+                            Every consultation becomes public knowledge, building a "Legal Wikipedia" for all.
+                        </p>
+                        <ul class="card-features">
+                            <li>Crowdfunded training of model to add legal expertise</li>
+                            <li>Instant analysis of tenant rights, employment law, consumer protection</li>
+                            <li>Crowdsourced development of new legal areas</li>
+                            <li>100% transparent public database</li>
+                        </ul>
+                        <span class="card-cta">View full portfolio →</span>
+                    </div>
+                </a>
+
+                <!-- Memory Archive System -->
+                <a href="coming-soon.html" class="product-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Memory Archive</h2>
+                            <p class="card-tagline">Your memories, physically present</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            Beautiful physical storage devices that transform digital photo collections into 
+                            tangible home artifacts. Your memories displayed, not hidden in the cloud.
+                        </p>
+                        <ul class="card-features">
+                            <li>Art-inspired storage objects for home display</li>
+                            <li>Complete photo/video archive ownership</li>
+                            <li>Bridges digital convenience with physical presence</li>
+                            <li>Transforms data storage into meaningful artifacts</li>
+                        </ul>
+                        <span class="card-cta">Learn more →</span>
+                    </div>
+                </a>
+
+                <!-- Musical Dedication Artifacts -->
+                <a href="coming-soon.html" class="product-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Musical Collectibles</h2>
+                            <p class="card-tagline">Your listening history, materialized</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            Transform streaming data into physical collectibles that represent your musical dedication. 
+                            Like vinyl for the digital age, but uniquely yours.
+                        </p>
+                        <ul class="card-features">
+                            <li>Physical objects representing listening patterns</li>
+                            <li>Materials that age and develop character</li>
+                            <li>Physical playlist curation system</li>
+                            <li>Display your musical identity</li>
+                        </ul>
+                        <span class="card-cta">Learn more →</span>
+                    </div>
+                </a>
+
+                <!-- TartPhone -->
+                <a href="coming-soon.html" class="product-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">TartPhone</h2>
+                            <p class="card-tagline">The deliberately dumb smartphone</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            A phone that uses advanced AI to simplify life, not complicate it. 
+                            Basic communication with intelligent assistance that keeps you thinking.
+                        </p>
+                        <ul class="card-features">
+                            <li>Calls and texts only, no internet rabbit holes</li>
+                            <li>Built-in AI for practical daily assistance</li>
+                            <li>Speech-based interaction for real-world tasks</li>
+                            <li>Keeps users intellectually engaged, not dependent</li>
+                        </ul>
+                        <span class="card-cta">Learn more →</span>
+                    </div>
+                </a>
+
+                <!-- Personal Data Marketplace -->
+                <a href="coming-soon.html" class="product-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Data Marketplace</h2>
+                            <p class="card-tagline">Get paid for your data</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            You decide what data to share. You set the price. Companies pay you directly. 
+                            Transform from product to entrepreneur.
+                        </p>
+                        <ul class="card-features">
+                            <li>User-controlled data collection</li>
+                            <li>Transparent pricing and direct payment</li>
+                            <li>Leverages public data plus user consent</li>
+                            <li>Fair compensation for digital value</li>
+                        </ul>
+                        <span class="card-cta">Learn more →</span>
+                    </div>
+                </a>
+
+                <!-- Defluencer Platform -->
+                <a href="coming-soon.html" class="product-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Defluencer</h2>
+                            <p class="card-tagline">Crowdfunded accountability</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            Fund celebrities to challenge corporate power. Redirect influence from 
+                            corporate interests to collective good through grassroots campaigns.
+                        </p>
+                        <ul class="card-features">
+                            <li>Community-funded influencer campaigns</li>
+                            <li>Direct public accountability pressure</li>
+                            <li>Democratic celebrity advocacy</li>
+                            <li>Environmental, labor, and social justice focus</li>
+                        </ul>
+                        <span class="card-cta">Learn more →</span>
+                    </div>
+                </a>
+
+                <!-- Circle Social Network -->
+                <a href="coming-soon.html" class="product-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Circle</h2>
+                            <p class="card-tagline">Hyperlocal connection</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            Social network limited to real communities and friend groups. Quality relationships 
+                            over engagement metrics, real-world meetups over endless scrolling.
+                        </p>
+                        <ul class="card-features">
+                            <li>Natural social limits (50-150 connections)</li>
+                            <li>Resource sharing and collective purchasing</li>
+                            <li>AI community organizer for real-world activities</li>
+                            <li>Anti-isolation algorithms that actually work</li>
+                        </ul>
+                        <span class="card-cta">Learn more →</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="geo-circle"></div>
+        </div>
+    </section>
+</body>
+</html>
